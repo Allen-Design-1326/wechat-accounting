@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="chat-list">
+    <block wx:for="{{messages}}" wx:key="index">
+      <view class="msg {{item.type}}">
+        <view class="bubble {{item.type}}">
+          <text class="content">{{item.content}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{parsed && parsed.isValid === false}}" class="quick-fix card">
+      <view class="fix-title">未识别到金额，手动补全一下？</view>
+      <view class="fix-row">
+        <input class="fix-input" type="digit" placeholder="金额" value="{{fixAmount}}" bindinput="onFixAmount" />
+        <picker class="fix-picker" bindchange="onFixCategory" value="{{fixCategoryIndex}}" range="{{categories}}">
+          <view>{{categories[fixCategoryIndex]}}</view>
+        </picker>
+      </view>
+      <view class="fix-actions">
+        <view class="btn-confirm" bindtap="confirmFix">确认记录</view>
+        <view class="btn-cancel" bindtap="cancelFix">取消</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick-tags">
+    <view class="tag" wx:for="{{categories}}" wx:key="*this" data-category="{{item}}" bindtap="onTagTap">{{item}}</view>
+  </view>
+
+  <view class="input-bar">
+    <input
+      class="input"
+      placeholder="说点什么，比如：今天花了35元买了奶茶"
+      value="{{inputValue}}"
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="sendMessage"
+    />
+    <view class="send-btn {{inputValue ? 'active' : ''}}" bindtap="sendMessage">发送</view>
+  </view>
+</view>

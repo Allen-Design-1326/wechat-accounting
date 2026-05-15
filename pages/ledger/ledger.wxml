@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="summary card">
+    <view class="summary-label">本月支出</view>
+    <view class="summary-amount">¥{{monthTotal}}</view>
+    <view class="category-stats">
+      <view class="stat-item" wx:for="{{categoryStats}}" wx:key="category">
+        <text class="stat-dot" style="background:{{item.color}}"></text>
+        <text class="stat-name">{{item.category}}</text>
+        <text class="stat-value">¥{{item.total}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="record-list">
+    <view wx:if="{{records.length === 0}}" class="empty-tip">暂无记录，快去记一笔吧~</view>
+    <view class="record-group" wx:for="{{groupedRecords}}" wx:key="date">
+      <view class="group-title">{{item.date}} <text class="group-total">¥{{item.dayTotal}}</text></view>
+      <view class="record-item" wx:for="{{item.list}}" wx:key="_id" wx:for-item="r" data-id="{{r._id}}" bindtap="showActions">
+        <view class="record-icon" style="background:{{categoryColor[r.category]||'#999'}}">{{categoryIcon[r.category]||'支'}}</view>
+        <view class="record-info">
+          <view class="record-name">{{r.item}}</view>
+          <view class="record-category">{{r.category}} {{r.note?'· '+r.note:''}}</view>
+        </view>
+        <view class="record-amount">-{{r.amount}}</view>
+      </view>
+    </view>
+  </view>
+</view>
